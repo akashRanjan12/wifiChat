@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WiFi Chat - Local Network</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="sidebar">
+        <div class="app-header">
+          <h1><i class="fas fa-wifi"></i> WiFi Chat</h1>
+          <p class="subtitle">No Internet Required</p>
+        </div>
+
+        <div class="connection-panel">
+          <h3><i class="fas fa-plug"></i> Connection</h3>
+          <div class="input-group">
+            <label for="server-ip">Server IP:</label>
+            <input
+              type="text"
+              id="server-ip"
+              placeholder="Enter server IP"
+              value="10.232.89.10" />
+          </div>
+          <div class="input-group">
+            <label for="username">Your Name:</label>
+            <input type="text" id="username" placeholder="Enter your name" />
+          </div>
+          <div class="button-group">
+            <button id="connect-btn" class="btn btn-primary">
+              <i class="fas fa-link"></i> Connect
+            </button>
+            <button id="disconnect-btn" class="btn btn-secondary" disabled>
+              <i class="fas fa-unlink"></i> Disconnect
+            </button>
+          </div>
+          <div class="status" id="connection-status">
+            <i class="fas fa-circle offline"></i> Disconnected
+          </div>
+        </div>
+
+        <div class="users-panel">
+          <h3><i class="fas fa-users"></i> Online Users</h3>
+          <ul id="users-list">
+            <li class="empty">No users connected</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="main-chat">
+        <div class="chat-header">
+          <h2><i class="fas fa-comments"></i> Chat Room</h2>
+          <div class="chat-info">Local Network Chat</div>
+        </div>
+
+        <div class="messages-container" id="messages-container">
+          <div class="welcome-message">
+            <h3>Welcome to WiFi Chat!</h3>
+            <p>Connect to start chatting on local network.</p>
+          </div>
+        </div>
+
+        <div class="message-input">
+          <input
+            type="text"
+            id="message-input"
+            placeholder="Type your message..."
+            disabled />
+          <button id="send-btn" class="btn btn-send" disabled>
+            <i class="fas fa-paper-plane"></i> Send
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
