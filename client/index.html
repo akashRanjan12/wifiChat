@@ -1,3 +1,5 @@
+<!-- python -m http.server 8000 -->
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -8,75 +10,251 @@
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet" />
   </head>
   <body>
+    <!-- Loading Animation -->
+    <div class="loading-overlay" id="loading-overlay">
+      <div class="loading-spinner">
+        <div class="spinner-circle"></div>
+        <div class="spinner-text">Connecting to WiFi Chat...</div>
+      </div>
+    </div>
+
+    <!-- Main Container -->
     <div class="container">
-      <div class="sidebar">
+      <!-- Mobile Menu Toggle -->
+      <div class="mobile-menu-toggle" id="mobile-menu-toggle">
+        <i class="fas fa-bars"></i>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="sidebar" id="sidebar">
+        <!-- Close button for mobile -->
+        <button class="sidebar-close" id="sidebar-close">
+          <i class="fas fa-times"></i>
+        </button>
+
+        <!-- App Header -->
         <div class="app-header">
-          <h1><i class="fas fa-wifi"></i> WiFi Chat</h1>
-          <p class="subtitle">No Internet Required</p>
+          <div class="app-logo">
+            <div class="logo-icon">
+              <i class="fas fa-wifi"></i>
+            </div>
+            <div class="logo-text">
+              <h1>WiFi Chat</h1>
+              <p class="subtitle">Local Network Communication</p>
+            </div>
+          </div>
+          <div class="connection-indicator">
+            <div class="pulse-ring"></div>
+            <div class="indicator-dot" id="status-dot"></div>
+          </div>
         </div>
 
+        <!-- Connection Panel -->
         <div class="connection-panel">
-          <h3><i class="fas fa-plug"></i> Connection</h3>
-          <div class="input-group">
-            <label for="server-ip">Server IP:</label>
-            <input
-              type="text"
-              id="server-ip"
-              placeholder="Enter server IP"
-              value="10.232.89.10" />
+          <h3 class="panel-title">
+            <i class="fas fa-network-wired"></i>
+            <span>Network Connection</span>
+          </h3>
+
+          <div class="input-group animated-input">
+            <label for="server-ip">
+              <i class="fas fa-server"></i>
+              Server IP Address
+            </label>
+            <div class="input-wrapper">
+              <input
+                type="text"
+                id="server-ip"
+                placeholder="e.g., 192.168.1.100"
+                value="10.232.89.10" />
+              <div class="input-border"></div>
+            </div>
           </div>
-          <div class="input-group">
-            <label for="username">Your Name:</label>
-            <input type="text" id="username" placeholder="Enter your name" />
+
+          <div class="input-group animated-input">
+            <label for="username">
+              <i class="fas fa-user"></i>
+              Your Display Name
+            </label>
+            <div class="input-wrapper">
+              <input type="text" id="username" placeholder="Enter your name" />
+              <div class="input-border"></div>
+            </div>
           </div>
+
           <div class="button-group">
-            <button id="connect-btn" class="btn btn-primary">
-              <i class="fas fa-link"></i> Connect
+            <button id="connect-btn" class="btn btn-primary btn-glow">
+              <span class="btn-content">
+                <i class="fas fa-plug"></i>
+                <span>Connect</span>
+              </span>
+              <div class="btn-wave"></div>
             </button>
             <button id="disconnect-btn" class="btn btn-secondary" disabled>
-              <i class="fas fa-unlink"></i> Disconnect
+              <i class="fas fa-power-off"></i>
+              <span>Disconnect</span>
             </button>
           </div>
-          <div class="status" id="connection-status">
-            <i class="fas fa-circle offline"></i> Disconnected
+
+          <div class="status-card" id="connection-status">
+            <div class="status-icon">
+              <i class="fas fa-signal"></i>
+            </div>
+            <div class="status-info">
+              <div class="status-title">Connection Status</div>
+              <div class="status-text">Ready to connect</div>
+            </div>
           </div>
         </div>
 
+        <!-- Online Users Panel -->
         <div class="users-panel">
-          <h3><i class="fas fa-users"></i> Online Users</h3>
-          <ul id="users-list">
-            <li class="empty">No users connected</li>
+          <div class="panel-header">
+            <h3>
+              <i class="fas fa-users"></i>
+              <span>Active Users</span>
+            </h3>
+            <span class="user-count" id="user-count">0</span>
+          </div>
+
+          <div class="users-scroll-container">
+            <ul id="users-list" class="users-list">
+              <li class="user-item empty">
+                <div class="user-avatar">
+                  <i class="fas fa-user-slash"></i>
+                </div>
+                <div class="user-info">
+                  <div class="user-name">No users online</div>
+                  <div class="user-status">Waiting for connections</div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Connection Tips -->
+        <div class="tips-panel">
+          <div class="tips-header">
+            <i class="fas fa-lightbulb"></i>
+            <h4>Quick Tips</h4>
+          </div>
+          <ul class="tips-list">
+            <li>Ensure all devices are on same WiFi</li>
+            <li>Use server's local IP address</li>
+            <li>No internet connection required</li>
           </ul>
         </div>
       </div>
 
+      <!-- Main Chat Area -->
       <div class="main-chat">
+        <!-- Chat Header -->
         <div class="chat-header">
-          <h2><i class="fas fa-comments"></i> Chat Room</h2>
-          <div class="chat-info">Local Network Chat</div>
-        </div>
+          <div class="chat-header-left">
+            <div class="chat-title">
+              <h2><i class="fas fa-comments"></i> WiFi Chat Room</h2>
+              <p class="chat-subtitle">Real-time local network messaging</p>
+            </div>
+          </div>
 
-        <div class="messages-container" id="messages-container">
-          <div class="welcome-message">
-            <h3>Welcome to WiFi Chat!</h3>
-            <p>Connect to start chatting on local network.</p>
+          <div class="chat-header-right">
+            <div class="chat-stats">
+              <div class="stat-item">
+                <i class="fas fa-clock"></i>
+                <span id="connection-time">00:00</span>
+              </div>
+              <div class="stat-item">
+                <i class="fas fa-message"></i>
+                <span id="message-count">0</span>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div class="message-input">
-          <input
-            type="text"
-            id="message-input"
-            placeholder="Type your message..."
-            disabled />
-          <button id="send-btn" class="btn btn-send" disabled>
-            <i class="fas fa-paper-plane"></i> Send
-          </button>
+        <!-- Messages Container -->
+        <div class="messages-container" id="messages-container">
+          <div class="welcome-container">
+            <div class="welcome-icon">
+              <i class="fas fa-comment-dots"></i>
+            </div>
+            <h3>Welcome to WiFi Chat!</h3>
+            <p>
+              Connect to the local network server to start chatting with nearby
+              devices.
+            </p>
+            <div class="welcome-features">
+              <div class="feature">
+                <i class="fas fa-bolt"></i>
+                <span>Real-time messaging</span>
+              </div>
+              <div class="feature">
+                <i class="fas fa-shield-alt"></i>
+                <span>Local network only</span>
+              </div>
+              <div class="feature">
+                <i class="fas fa-users"></i>
+                <span>Multiple users</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Message Input Area -->
+        <div class="message-input-area">
+          <div class="typing-indicator" id="typing-indicator">
+            <div class="typing-dots">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <span class="typing-text">Someone is typing...</span>
+          </div>
+
+          <div class="input-container">
+            <div class="input-box">
+              <input
+                type="text"
+                id="message-input"
+                placeholder="Type your message here..."
+                disabled
+                autocomplete="off" />
+              <div class="input-actions">
+                <button class="input-action-btn" title="Emoji">
+                  <i class="far fa-smile"></i>
+                </button>
+                <button class="input-action-btn" title="Attach">
+                  <i class="fas fa-paperclip"></i>
+                </button>
+              </div>
+            </div>
+            <button id="send-btn" class="btn-send" disabled>
+              <i class="fas fa-paper-plane"></i>
+              <span class="send-text">Send</span>
+              <div class="send-wave"></div>
+            </button>
+          </div>
+
+          <div class="input-hint">
+            <i class="fas fa-info-circle"></i>
+            Press Enter to send • Shift+Enter for new line
+          </div>
         </div>
       </div>
     </div>
+
+    <!-- Notification Sound -->
+    <audio id="notification-sound" preload="auto">
+      <source
+        src="https://assets.mixkit.co/sfx/preview/mixkit-correct-answer-tone-2870.mp3"
+        type="audio/mpeg" />
+    </audio>
 
     <script src="script.js"></script>
   </body>
